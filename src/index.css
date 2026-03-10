@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 22% 5%;
+    --foreground: 35 32% 95%;
+    --card: 220 18% 7%;
+    --card-foreground: 35 32% 95%;
+    --popover: 220 18% 8%;
+    --popover-foreground: 35 32% 95%;
+    --primary: 31 73% 68%;
+    --primary-foreground: 220 22% 8%;
+    --secondary: 220 13% 16%;
+    --secondary-foreground: 35 32% 95%;
+    --muted: 220 14% 12%;
+    --muted-foreground: 33 11% 72%;
+    --accent: 33 60% 72%;
+    --accent-foreground: 220 22% 8%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 34 12% 22%;
+    --input: 34 12% 24%;
+    --ring: 33 60% 72%;
+    --radius: 1.35rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-night font-sans text-foreground antialiased;
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(8, 9, 13, 1) 0%, rgba(8, 9, 13, 0.96) 40%, rgba(10, 10, 12, 1) 100%);
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  textarea {
+    @apply focus-visible:outline-none;
+  }
+
+  img {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  ::selection {
+    background: rgba(244, 238, 230, 0.18);
+    color: #f4efe8;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-[28px] border border-white/10 bg-white/5 backdrop-blur;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
